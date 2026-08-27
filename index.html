@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield — Cybersecurity Awareness &amp; Education Platform</title>
+<meta name="description" content="Learn practical cybersecurity awareness through interactive lessons, a phishing simulator, a password analyzer, and a knowledge quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- =================== TOP NAVIGATION =================== -->
+<nav class="topnav">
+  <div class="container">
+    <div class="brand" data-view="view-home" style="cursor:pointer;">
+      <span class="brand-mark" id="iconBrandMark"></span>
+      CyberShield
+    </div>
+    <div class="nav-links">
+      <button data-view="view-home">Home</button>
+      <button data-view="view-lessons">Learning Center</button>
+      <button data-view="view-phishing">Phishing Simulator</button>
+      <button data-view="view-password">Password Analyzer</button>
+      <button data-view="view-quiz">Quiz</button>
+      <button data-view="view-glossary">Glossary</button>
+      <button data-view="view-checklist">Checklist</button>
+      <button data-view="view-dashboard">Dashboard</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu"></button>
+  </div>
+</nav>
+
+<main>
+
+<!-- =================== HOME / LANDING =================== -->
+<section id="view-home" class="view">
+  <div class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" id="heroEyebrow"></span>
+        <h1>Learn to spot the attack <span class="accent">before it lands.</span></h1>
+        <p class="lead">CyberShield teaches practical, everyday cybersecurity awareness — phishing, passwords, social engineering, and more — through hands-on lessons, a realistic phishing simulator, and a knowledge quiz. No account, no server, no tracking.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-view="view-lessons">Start Learning</button>
+          <button class="btn btn-ghost" data-view="view-phishing">Try the Phishing Simulator</button>
+        </div>
+        <div class="hero-stats">
+          <div><span class="stat-num" id="statLessons">0</span><span class="stat-label">Lessons</span></div>
+          <div><span class="stat-num" id="statQuiz">0</span><span class="stat-label">Quiz Questions</span></div>
+          <div><span class="stat-num" id="statPhishing">0</span><span class="stat-label">Phishing Scenarios</span></div>
+          <div><span class="stat-num" id="statGlossary">0</span><span class="stat-label">Glossary Terms</span></div>
+        </div>
+      </div>
+      <div class="scan-panel">
+        <div class="scan-panel-header"><span><span class="scan-dot"></span>Live Awareness Scan</span><span>v1.0</span></div>
+        <div class="scan-row"><span class="label" id="scanRow1Label"></span><span class="pill pill-safe">Enabled</span></div>
+        <div class="scan-row"><span class="label" id="scanRow2Label"></span><span class="pill pill-caution">Weak</span></div>
+        <div class="scan-row"><span class="label" id="scanRow3Label"></span><span class="pill pill-danger">Detected</span></div>
+        <div class="scan-row"><span class="label" id="scanRow4Label"></span><span class="pill pill-safe">Up to Date</span></div>
+        <div class="scan-row"><span class="label" id="scanRow5Label"></span><span class="pill pill-neutral">12 Terms</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section-heading">
+      <h2>Everything you need to build real security habits</h2>
+      <p>Eight focused tools, each covering one part of everyday digital safety.</p>
+    </div>
+    <div class="feature-grid" id="featureGrid"></div>
+  </div>
+</section>
+
+<!-- =================== LEARNING CENTER =================== -->
+<section id="view-lessons" class="view">
+  <div class="container">
+    <div class="page-header">
+      <span class="eyebrow" id="lessonsEyebrow"></span>
+      <h1>Learning Center</h1>
+      <p>Twelve lessons covering the cybersecurity topics that matter most for everyday users. Open a lesson to mark it complete.</p>
+    </div>
+
+    <div id="lessonGridWrap">
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </div>
+
+    <div id="lessonDetailWrap" class="hidden">
+      <div class="lesson-detail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PHISHING SIMULATOR =================== -->
+<section id="view-phishing" class="view">
+  <div class="container">
+    <div class="page-header">
+      <span class="eyebrow" id="phishingEyebrow"></span>
+      <h1>Phishing Simulator</h1>
+      <p>Every message below is entirely fictional. Review each one and decide: Legitimate, Suspicious, or Phishing.</p>
+    </div>
+
+    <div class="sim-wrap">
+      <div id="simActive">
+        <div class="sim-progress">
+          <span id="simProgressText"></span>
+          <span id="simScoreText"></span>
+        </div>
+
+        <div class="email-window">
+          <div class="email-chrome"><span></span><span></span><span></span></div>
+          <div class="email-meta">
+            <div class="row"><span class="k">From</span><span class="v" id="simFrom"></span></div>
+            <div class="subject" id="simSubject"></div>
+          </div>
+          <div class="email-body" id="simBody"></div>
+        </div>
+
+        <div style="height:22px;"></div>
+
+        <div class="verdict-choices" id="simChoices">
+          <button data-verdict="legitimate">Legitimate</button>
+          <button data-verdict="suspicious">Suspicious</button>
+          <button data-verdict="phishing">Phishing</button>
+        </div>
+
+        <div id="simFeedback" class="sim-feedback hidden"></div>
+      </div>
+
+      <div id="simFinal" class="card hidden"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PASSWORD ANALYZER =================== -->
+<section id="view-password" class="view">
+  <div class="container">
+    <div class="page-header">
+      <span class="eyebrow" id="passwordEyebrow"></span>
+      <h1>Password Security Analyzer</h1>
+      <p>Check the strength of a password idea. Everything below runs locally in your browser.</p>
+    </div>
+
+    <div class="analyzer-panel">
+      <div class="privacy-note" id="privacyNote"></div>
+
+      <div class="password-input-wrap">
+        <input type="password" id="passwordInput" placeholder="Type a password to analyze..." autocomplete="off" spellcheck="false">
+        <button class="toggle-visibility" id="togglePasswordVisibility" aria-label="Show password"></button>
+      </div>
+
+      <div class="strength-meter">
+        <div class="strength-track"><div class="strength-fill" id="strengthFill"></div></div>
+        <div class="strength-label-row">
+          <span class="strength-text" id="strengthText">No password entered</span>
+          <span id="entropyText" style="font-size:0.8rem; color:var(--text-muted);"></span>
+        </div>
+      </div>
+
+      <div class="check-list-inline" id="checkList"></div>
+
+      <div class="card" id="weaknessBox" style="margin-bottom:20px;"></div>
+      <div class="card suggestions-box" id="suggestionsBox"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== QUIZ =================== -->
+<section id="view-quiz" class="view">
+  <div class="container">
+    <div class="page-header">
+      <span class="eyebrow" id="quizEyebrow"></span>
+      <h1>Cybersecurity Knowledge Quiz</h1>
+      <p>15 questions covering everything in the Learning Center. Questions are shuffled each attempt.</p>
+    </div>
+
+    <div class="quiz-wrap">
+      <div style="text-align:center; margin-bottom:24px;">
+        <button class="btn btn-primary" id="quizStartBtn">Start Quiz</button>
+        <button class="btn btn-ghost" id="quizRestartTopBtn" style="margin-left:10px;">Restart</button>
+      </div>
+
+      <div id="quizActive" class="hidden">
+        <div class="sim-progress">
+          <span id="quizProgressText"></span>
+          <span id="quizScoreText"></span>
+        </div>
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+        <div class="quiz-question-card" id="quizQuestionCard"></div>
+      </div>
+
+      <div id="quizResults" class="card hidden"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== GLOSSARY =================== -->
+<section id="view-glossary" class="view">
+  <div class="container">
+    <div class="page-header">
+      <span class="eyebrow" id="glossaryEyebrow"></span>
+      <h1>Cybersecurity Glossary</h1>
+      <p>Search key terms used throughout the platform.</p>
+    </div>
+
+    <div class="glossary-search">
+      <span id="glossarySearchIcon"></span>
+      <input type="text" id="glossarySearch" placeholder="Search terms, e.g. 'firewall'...">
+    </div>
+
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </div>
+</section>
+
+<!-- =================== CHECKLIST =================== -->
+<section id="view-checklist" class="view">
+  <div class="container">
+    <div class="page-header">
+      <span class="eyebrow" id="checklistEyebrow"></span>
+      <h1>Security Checklist</h1>
+      <p>Practical steps you can take today. Check off what you've already done.</p>
+    </div>
+
+    <div class="checklist-wrap">
+      <div class="checklist-summary">
+        <span class="fraction" id="checklistFraction"></span>
+      </div>
+      <div class="checklist-items" id="checklistItems"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== DASHBOARD =================== -->
+<section id="view-dashboard" class="view">
+  <div class="container">
+    <div class="page-header">
+      <span class="eyebrow" id="dashboardEyebrow"></span>
+      <h1>Security Dashboard</h1>
+      <p>Your progress across every module, stored locally on this device.</p>
+    </div>
+
+    <div class="awareness-score-panel">
+      <div class="awareness-score-num" id="awarenessScoreNum">0%</div>
+      <div>
+        <h3 style="margin-bottom:8px;">Overall Security Awareness Score</h3>
+        <p class="score-desc" id="awarenessScoreDesc"></p>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="dash-stat-card">
+        <div class="dash-icon" id="dashIconLessons"></div>
+        <div class="dash-num" id="dashLessonsNum">0/0</div>
+        <div class="dash-label">Lessons Completed</div>
+        <div class="progress-track"><div class="progress-fill" id="dashLessonsBar"></div></div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-icon" id="dashIconQuiz"></div>
+        <div class="dash-num" id="dashQuizNum">—</div>
+        <div class="dash-label" id="dashQuizSub">Quiz Best Score</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-icon" id="dashIconPhishing"></div>
+        <div class="dash-num" id="dashPhishingNum">—</div>
+        <div class="dash-label" id="dashPhishingSub">Phishing Simulation</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-icon" id="dashIconChecklist"></div>
+        <div class="dash-num" id="dashChecklistNum">0/0</div>
+        <div class="dash-label">Checklist Completed</div>
+        <div class="progress-track"><div class="progress-fill" id="dashChecklistBar"></div></div>
+      </div>
+    </div>
+
+    <div class="dashboard-actions">
+      <button class="btn btn-ghost btn-sm" id="resetProgressBtn">Reset All Progress</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    CyberShield — Cybersecurity Awareness &amp; Education Platform. Built for educational purposes. All phishing examples are fictional.
+  </div>
+</footer>
+
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/phishing.js"></script>
+<script src="js/password.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/glossary.js"></script>
+<script src="js/checklist.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+  // Fill in icon-based elements that are simplest to inject after icons.js loads,
+  // keeping index.html itself free of large inline SVG blocks.
+  document.getElementById("iconBrandMark").innerHTML = icon("shield");
+  document.getElementById("navToggle").innerHTML = icon("menu");
+  document.getElementById("heroEyebrow").innerHTML = icon("shield-check") + " Free &amp; Offline-Ready";
+  document.getElementById("scanRow1Label").innerHTML = icon("shield-check") + " Two-Factor Authentication";
+  document.getElementById("scanRow2Label").innerHTML = icon("key") + " Password Strength";
+  document.getElementById("scanRow3Label").innerHTML = icon("mail-warning") + " Phishing Attempt";
+  document.getElementById("scanRow4Label").innerHTML = icon("refresh-cw") + " Software Updates";
+  document.getElementById("scanRow5Label").innerHTML = icon("book-open") + " Glossary Coverage";
+  document.getElementById("lessonsEyebrow").innerHTML = icon("book-open") + " Learning Center";
+  document.getElementById("phishingEyebrow").innerHTML = icon("mail-warning") + " Interactive Simulation";
+  document.getElementById("passwordEyebrow").innerHTML = icon("key") + " Local-Only Analysis";
+  document.getElementById("quizEyebrow").innerHTML = icon("list-checks") + " Knowledge Check";
+  document.getElementById("glossaryEyebrow").innerHTML = icon("search") + " Reference";
+  document.getElementById("checklistEyebrow").innerHTML = icon("clipboard-check") + " Action Items";
+  document.getElementById("dashboardEyebrow").innerHTML = icon("layout-dashboard") + " Your Progress";
+  document.getElementById("togglePasswordVisibility").innerHTML = icon("eye");
+  document.getElementById("glossarySearchIcon").outerHTML = icon("search");
+  document.getElementById("dashIconLessons").innerHTML = icon("book-open");
+  document.getElementById("dashIconQuiz").innerHTML = icon("list-checks");
+  document.getElementById("dashIconPhishing").innerHTML = icon("mail-warning");
+  document.getElementById("dashIconChecklist").innerHTML = icon("clipboard-check");
+  document.getElementById("privacyNote").innerHTML = icon("shield-check") + " <span>Everything on this page runs locally in your browser. Your password is never sent over the network, saved to localStorage, or logged anywhere.</span>";
+
+  // Verdict choice buttons need their leading icons injected too.
+  document.querySelectorAll(".verdict-choices button").forEach(btn => {
+    const verdict = btn.dataset.verdict;
+    const iconName = verdict === "legitimate" ? "check-circle" : verdict === "suspicious" ? "alert-triangle" : "x-circle";
+    btn.innerHTML = `${icon(iconName)} ${btn.textContent.trim()}`;
+  });
+
+  // Landing feature grid — built from the same feature set the app actually offers.
+  const FEATURES = [
+    { icon: "book-open", title: "Learning Center", desc: "12 structured lessons on phishing, malware, passwords, and more.", view: "view-lessons" },
+    { icon: "mail-warning", title: "Phishing Simulator", desc: "Practice spotting fake emails with instant, explained feedback.", view: "view-phishing" },
+    { icon: "key", title: "Password Analyzer", desc: "Test password strength locally — nothing is ever transmitted.", view: "view-password" },
+    { icon: "list-checks", title: "Knowledge Quiz", desc: "15 questions with explanations and a performance rating.", view: "view-quiz" },
+    { icon: "layout-dashboard", title: "Security Dashboard", desc: "Track your progress and overall awareness score.", view: "view-dashboard" },
+    { icon: "search", title: "Glossary", desc: "Searchable definitions for essential security terms.", view: "view-glossary" },
+    { icon: "clipboard-check", title: "Security Checklist", desc: "Actionable steps you can check off as you complete them.", view: "view-checklist" },
+    { icon: "shield-check", title: "Works Offline", desc: "No account, no server, no tracking — runs entirely in your browser.", view: "view-home" }
+  ];
+  document.getElementById("featureGrid").innerHTML = FEATURES.map(f => `
+    <div class="feature-card" data-view="${f.view}" style="cursor:pointer;">
+      <div class="feature-icon">${icon(f.icon)}</div>
+      <h3>${f.title}</h3>
+      <p>${f.desc}</p>
+    </div>
+  `).join("");
+  // Re-attach nav click handling for the newly created feature cards.
+  document.querySelectorAll("#featureGrid [data-view]").forEach(el => {
+    el.addEventListener("click", () => showView(el.dataset.view));
+  });
+</script>
+</body>
+</html>
